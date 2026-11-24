@@ -497,6 +497,28 @@ class SentryScopeSwiftTests: XCTestCase {
         XCTAssertEqual(actual?.breadcrumbs?.count, 1)
     }
 
+    func testApplyToEvent_whenMoreBreadcrumbsThanLimit_shouldKeepNewest() {
+        // -- Arrange --
+        let scope = Scope()
+        let first = Breadcrumb(level: .info, category: "test")
+        first.message = "first"
+        scope.addBreadcrumb(first)
+        let second = Breadcrumb(level: .info, category: "test")
+        second.message = "second"
+        scope.addBreadcrumb(second)
+        let third = Breadcrumb(level: .info, category: "test")
+        third.message = "third"
+        scope.addBreadcrumb(third)
+        let event = Event()
+
+        // -- Act --
+        let actual = scope.applyTo(event: event, maxBreadcrumbs: 2)
+
+        // -- Assert --
+        let messages = actual?.breadcrumbs?.compactMap(\.message) ?? []
+        XCTAssertEqual(messages, ["second", "third"], "Should drop oldest and keep most recent")
+    }
+
     func testOverlay_whenMaxBreadcrumbIsUIntMax_shouldKeepBreadcrumbs() {
         let scope = Scope()
         scope.addBreadcrumb(Breadcrumb(level: .info, category: "test"))

@@ -16,6 +16,7 @@
 ### Fixes
 
 - Fix the build error `expected identifier; 'class' is a keyword in Objective-C++` when importing the SDK through SPM into a target with Swift C++ interoperability enabled (#9669)
+- Keep the newest breadcrumbs when a scope is applied to an event with a smaller `maxBreadcrumbs` limit, instead of keeping the oldest ones (#9733)
 
 ## 9.35.0
 
